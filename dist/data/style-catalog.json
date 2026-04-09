@@ -1405,6 +1405,100 @@
     }
   },
   {
+    "id": "tactical-simulation-interface",
+    "slug": "tactical-simulation-interface",
+    "nameZh": "策略模拟实验台",
+    "titleEn": "Tactical Simulation Interface",
+    "summaryZh": "更像 Poker Solver Lab 这类策略模拟界面：用场景化舞台、真实物件感和分步决策流，把复杂分析工具做得更沉浸、更易操作，而不是普通后台面板。",
+    "cardUses": [
+      "决策工具",
+      "训练产品",
+      "复杂选择流程"
+    ],
+    "lookLike": [
+      "桌面场景主导",
+      "真实物件感",
+      "分步 flow",
+      "结果进抽屉"
+    ],
+    "notFor": [
+      "普通 SaaS 表单页",
+      "慢节奏生活方式站",
+      "纯目录型资源库"
+    ],
+    "filterTags": [
+      "product-tool",
+      "technology-future"
+    ],
+    "cover": "pokersolver-lab-live.png",
+    "coverAlt": "Poker Solver Lab screenshot",
+    "coverLabel": "Poker Solver Lab",
+    "demoHref": "https://pokersolver.zondev.top/",
+    "downloadPath": "/downloads/tactical-simulation-interface.md",
+    "githubSkillHref": "https://github.com/EOMZON/design-skills/tree/main/styles/tactical-simulation-interface",
+    "references": [
+      {
+        "label": "Poker Solver Lab",
+        "href": "https://pokersolver.zondev.top/",
+        "screenshot": "pokersolver-lab-live.png",
+        "alt": "Poker Solver Lab screenshot",
+        "note": "绿色桌面、白底卡牌和全屏分步 flow 让复杂策略输入更像一张正在操作的牌桌。"
+      },
+      {
+        "label": "Linear",
+        "href": "https://linear.app/",
+        "screenshot": "linear.png",
+        "alt": "Linear screenshot",
+        "note": "右侧抽屉和状态层级提供了决策结果区的清晰组织参考。"
+      },
+      {
+        "label": "Apple MacBook Pro",
+        "href": "https://www.apple.com/macbook-pro/",
+        "screenshot": "apple-macbook.png",
+        "alt": "Apple MacBook Pro screenshot",
+        "note": "一张场景先定调、再展开细节的舞台式首屏值得借。"
+      }
+    ],
+    "skillSpec": {
+      "useWhen": [
+        "决策工具",
+        "训练产品",
+        "复杂选择流程",
+        "模拟实验台"
+      ],
+      "palette": [
+        "允许一个强场景主色，例如桌面绿",
+        "卡牌或关键对象可以保持真实白底",
+        "功能色只服务动作分类，不要让全页变成彩虹控台"
+      ],
+      "typography": [
+        "标题要像操作指令一样直接",
+        "标签和位置元数据必须清楚",
+        "结果区的行动词比说明文案更显眼"
+      ],
+      "layout": [
+        "先给一块沉浸式主舞台",
+        "输入流程按 step 拆开，不要把所有控件摊平",
+        "结果最好进抽屉或侧栏，保持主场景连续"
+      ],
+      "imagery": [
+        "优先用真实物件感而不是抽象图标",
+        "截图要保留操作台的空间关系",
+        "如果有卡牌、棋盘、地图等实体隐喻，要把材质做真"
+      ],
+      "motion": [
+        "用少量转场提示步骤推进",
+        "避免过多漂浮微动效",
+        "每次输入后的反馈要像操作台响应而不是普通表单刷新"
+      ],
+      "avoid": [
+        "SaaS 表单堆满整页",
+        "把复杂流程压成一个长滚动页面",
+        "为了科技感牺牲物件可辨识度"
+      ]
+    }
+  },
+  {
     "id": "bento-product-launch",
     "slug": "bento-product-launch",
     "nameZh": "Bento 产品发布",

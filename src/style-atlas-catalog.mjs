@@ -612,6 +612,30 @@ export const extraStyleSources = [
     ],
     prompt:
       "Use an expert course marketplace family: trust-led hero, category and cohort browsing, instructor proof near every course card, syllabus snippets, and a browse-to-enroll flow that feels structured but not corporate."
+  },
+  {
+    id: "tactical-simulation-interface",
+    title: "Tactical Simulation Interface",
+    titleZh: "策略模拟实验台",
+    titleEn: "Tactical Simulation Interface",
+    summary:
+      "Operator-facing decision tools that use a scene-centered stage, tactile controls, and step-by-step overlays so complex analysis feels playable and legible instead of dashboard-heavy.",
+    summaryZh: "更像 Poker Solver Lab 这类策略模拟界面：用场景化舞台、真实物件感和分步决策流，把复杂分析工具做得更沉浸、更易操作，而不是普通后台面板。",
+    ancestors: ["swiss-international-typography", "bauhaus-functional-modernism", "minimalism"],
+    movementIds: ["swiss-international-typography", "bauhaus-functional-modernism", "minimalism"],
+    structureIds: ["immersive-stage", "workbench"],
+    samples: [
+      { screenshot: "pokersolver-lab-live.png", alt: "Poker Solver Lab homepage", label: "Poker Solver Lab" },
+      { screenshot: "linear.png", alt: "Linear homepage", label: "Linear" },
+      { screenshot: "apple-macbook.png", alt: "Apple MacBook Pro page", label: "Apple MacBook Pro" }
+    ],
+    references: [
+      { label: "Poker Solver Lab", href: "https://pokersolver.zondev.top/" },
+      { label: "Linear", href: "https://linear.app/" },
+      { label: "Apple MacBook Pro", href: "https://www.apple.com/macbook-pro/" }
+    ],
+    prompt:
+      "Use a tactical simulation interface family: anchor the page in one immersive scene, replace generic form fields with tactile controls, keep the decision flow step-based, and let the final recommendation arrive in a side panel or drawer instead of flattening every state into one dashboard."
   }
 ];
 
@@ -797,6 +821,11 @@ export const styleReferenceCatalog = {
     liveReference("maven.png", "Maven", "https://maven.com/", "最像 cohort course、专家平台和目录浏览并存的首页。"),
     liveReference("notion-templates-live.png", "Notion Templates", "https://www.notion.com/templates", "如果你想让课程平台更像高效 marketplace，可以借它。"),
     liveReference("pair-guidebook.png", "People + AI Guidebook", "https://pair.withgoogle.com/guidebook-v2/", "更偏知识深度和章节组织的一侧。")
+  ],
+  "tactical-simulation-interface": [
+    liveReference("pokersolver-lab-live.png", "Poker Solver Lab", "https://pokersolver.zondev.top/", "绿色桌面、白底卡牌和全屏分步 flow 让复杂策略输入更像一张正在操作的牌桌。"),
+    liveReference("linear.png", "Linear", "https://linear.app/", "右侧抽屉和状态层级提供了决策结果区的清晰组织参考。"),
+    liveReference("apple-macbook.png", "Apple MacBook Pro", "https://www.apple.com/macbook-pro/", "一张场景先定调、再展开细节的舞台式首屏值得借。")
   ]
 };
 
@@ -1115,6 +1144,15 @@ export const styleSkillSpecCatalog = {
     imagery: ["卡片图和导师头像可以并用", "重点是信息结构不是大氛围图", "课程截图或提纲应比装饰图更重要"],
     motion: ["筛选和浏览反馈优先", "尽量少做戏剧化动效", "稳定浏览比视觉噱头更重要"],
     avoid: ["只有课程封面没有可信信息", "把教育平台做成泛 SaaS 官网", "报名路径隐藏太深"]
+  },
+  "tactical-simulation-interface": {
+    useWhen: ["决策工具", "训练产品", "复杂选择流程", "模拟实验台"],
+    palette: ["允许一个强场景主色，例如桌面绿", "卡牌或关键对象可以保持真实白底", "功能色只服务动作分类，不要让全页变成彩虹控台"],
+    typography: ["标题要像操作指令一样直接", "标签和位置元数据必须清楚", "结果区的行动词比说明文案更显眼"],
+    layout: ["先给一块沉浸式主舞台", "输入流程按 step 拆开，不要把所有控件摊平", "结果最好进抽屉或侧栏，保持主场景连续"],
+    imagery: ["优先用真实物件感而不是抽象图标", "截图要保留操作台的空间关系", "如果有卡牌、棋盘、地图等实体隐喻，要把材质做真"],
+    motion: ["用少量转场提示步骤推进", "避免过多漂浮微动效", "每次输入后的反馈要像操作台响应而不是普通表单刷新"],
+    avoid: ["SaaS 表单堆满整页", "把复杂流程压成一个长滚动页面", "为了科技感牺牲物件可辨识度"]
   }
 };
 
