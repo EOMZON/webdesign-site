@@ -1,0 +1,23 @@
+schemaVersion: creationos.project/v1
+project:
+  id: webdesign-site
+  name: Webdesign Zondev
+  lifecycle: maintenance
+  category: design
+  visibility: public
+  repository: EOMZON/webdesign-site
+  description: 帮助非设计背景的 AI 建站者从场景与感觉选择网页风格、结构、参考和可复用 prompt 的静态 atlas
+app:
+  enabled: false
+catalog:
+  registration: declared
+  truthOwner: source-repository
+  modules:
+    goal: verified
+    market: verified
+    user: verified
+    pool: verified
+    dev: verified
+    test: partial
+    launch: verified
+    data: partial

@@ -1,0 +1,31 @@
+# Webdesign Zondev · 项目现状与计划
+
+> 快照日期：2026-08-26
+> 生命周期：`maintenance / operating`；不占 Active Top 3
+> 生产入口：`https://webdesign.zondev.top`
+
+## 产品定位与源头
+
+Webdesign Zondev 是静态的“风格 → 网站方向” atlas。它帮助不熟悉设计术语、但正在用 AI 构建网站的人，从站点类型、受众和视觉倾向进入风格族、结构、真实参考、borrow/avoid 规则及 prompt。
+
+仓库最初在 `160fa67`（2026-03-30）仍名为 Design Site，并声明服务 `design.zondev.top`；4 月扩展为 atlas，`6730137` 开始准备 webdesign split，`e47747b`（2026-04-11）完成 Webdesign 品牌与 hub link 分离。当前 Vercel 项目和生产域名均独立于 `design-site`，因此本仓不再拥有根域 `design.zondev.top`。
+
+## 市场、用户与使用场景
+
+- 主用户：Zon，在 AI 建站前选择可解释、可复用的网站方向。
+- 次用户：能说出想要的感觉或场景、但不能准确命名风格的独立开发者和内容创作者；尚未验证真实规模。
+- 替代方案：Awwwards / SiteInspire / Are.na 等灵感库、模板市场、截图收藏、直接让 AI 生成、Figma 社区与通用设计系统。
+- 差异化：不只给截图，而是把场景、风格族、结构、真实参考、borrow/avoid 与 prompt 连成决策包。
+
+核心场景是首次选型、高频参考取用、风格包导出、坏图/坏链/无匹配恢复。完整分析见 `docs/analysis/2026-08-26-origin-market-user-regression.md`。
+
+## 回归与优先级
+
+`R0 PASS / R1 PASS / R2 PARTIAL / R3 PARTIAL / R4 PASS / R5 MISSING`
+
+- `npm test` 是不写盘 smoke：校验源 catalog 唯一性、当前 dist 数据一致性、主页面契约、详情/下载存在、JSON 与浏览器脚本语法。
+- 本轮不运行会清空并重建 `dist` 的 build，因为源数据和构建产物存在用户进行中的未提交改动。
+- 生产 `/`、`/browse`、`/selector` 与两个数据端点均返回 HTTP 200。
+- 尚缺当前 dirty snapshot 的独立构建恢复点、浏览器多视口/筛选/selector 回归与真实选型结果。
+
+当前只做 maintenance。真实任务发生时补“输入场景 → 推荐方向 → 实际采用 → 结果”收据；不扩账号、社区、模板商城或自动抓取平台。连续 8 周无真实选型，或使用者始终直接去参考站/skills，则合并到更高频设计入口。
