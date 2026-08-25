@@ -1,0 +1,29 @@
+schemaVersion: creationos.project/v1
+project:
+  id: design-site
+  name: Design Zondev
+  lifecycle: maintenance
+  category: design
+  visibility: public
+  repository: EOMZON/webdesign-site
+product:
+  canonicalName: Design Zondev
+  sourceBranch: codex/poker-style-template
+  webDomain: https://design.zondev.top
+  vercelProject: design-site
+ownership:
+  atlasEntry: design-site
+  deepWebStyleAtlas: webdesign-site
+  publicSkillDistribution: styles
+catalog:
+  registration: declared
+  truthOwner: source-branch
+  modules:
+    goal: verified
+    market: verified
+    user: verified
+    pool: verified
+    dev: verified
+    test: partial
+    launch: verified
+    data: missing
