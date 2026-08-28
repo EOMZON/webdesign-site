@@ -42,18 +42,18 @@
 | 阶段 | 状态 | 权威证据与缺口 |
 |---|---|---|
 | R0 可发现 | PASS | Git 历史、remote、Vercel binding 与生产域名可定位 |
-| R1 可构建 | PASS（已知基线） | Node 静态生成器和 dist 均存在；本轮因用户 dirty worktree 未重建覆盖 |
-| R2 核心路径 | PARTIAL | browse、selector、详情、下载和数据契约存在；缺本轮真实浏览器行为回归 |
-| R3 异常恢复 | PARTIAL | browse 有 empty state；缺坏图/坏链、selector 无匹配、状态恢复与 404 验收 |
+| R1 可构建 | PASS | 当前 dirty source snapshot 在不复制 `dist` 的临时目录中从零生成 42-style 产物，并通过只读 source/dist 合同；原工作区零覆盖 |
+| R2 核心路径 | PASS | 390×844 / 1280×800 Chrome 搜索“电蓝学习资源库”唯一命中 → 详情 → Prompt clipboard readback；Selector 改选四维后 query 同步并返回 2–3 推荐 |
+| R3 异常恢复 | PASS | 全部外部请求被阻断时站内主链成立；注入 clipboard 拒绝后原 Prompt 被选中并提示手动复制，注入坏图后出现可访问替代，Selector 刷新保持 query 与推荐，404 提供 browse/selector/home 恢复路径。外部参考坏链不拥有目标站修复权，但不阻断站内决策链 |
 | R4 生产 | PASS | 2026-08-26 五个生产入口均 HTTP 200；当前根域归属已与本仓分离 |
 | R5 结果 | MISSING | 无真实采用率、重做次数下降、回访或设计交付结果 |
 
-当前 smoke 是只读证据，证明源 catalog、dirty dist 与页面契约一致，但不冒充“从干净 HEAD 可重现当前产物”。后者须由现有 atlas 改动所有者完成 checkpoint 后再跑 build 证明。
+当前只读 smoke 证明源 catalog、dirty dist 与页面契约一致；新增隔离门进一步证明“当前 dirty source snapshot 不依赖现有 dist 即可重建并走通用户链”。它不是 clean Git HEAD 收据，也不等于 checkpoint、部署或用户结果。
 
 ## 5. 优先级
 
-- P0：保持当前用户改动隔离；补生命周期、市场/用户/场景和只读回归。
-- P1：当前 atlas 改动形成独立恢复点后，运行 clean build、浏览器 selector/filter/detail E2E 和坏资源回归。
+- P0（完成）：保持当前用户改动隔离；生命周期、市场/用户/场景、只读合同与隔离 source build 已成立。
+- P1：当前 atlas 改动形成独立恢复点；站内坏资源、clipboard denial、404 与 selector 状态恢复已完成。固定映射保证每组合法选择均有 2–3 个推荐，因此不虚构“无匹配”分支。
 - P2：至少 5 次真实选型记录输入、候选、采用方向、返工次数与结果。
 - P3：账号、社区、商城、自动爬虫；当前不做。
 

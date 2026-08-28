@@ -42,16 +42,56 @@ async function copyPrompt(button) {
     : button.closest("[data-copy-container], .detail-card, .prompt-card, .prompt-panel")?.querySelector("code, pre");
   if (!target) return;
 
+  let feedback = button.parentElement?.querySelector(".copy-feedback");
+  if (!feedback) {
+    feedback = document.createElement("p");
+    feedback.className = "copy-feedback";
+    feedback.hidden = true;
+    button.insertAdjacentElement("afterend", feedback);
+  }
+
   try {
     await navigator.clipboard.writeText(target.textContent || "");
+    feedback.hidden = true;
+    feedback.textContent = "";
     const original = button.textContent;
     button.textContent = "已复制 / Copied";
     window.setTimeout(() => {
       button.textContent = original;
     }, 1200);
   } catch {
-    // Clipboard may be unavailable in some contexts.
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    feedback.hidden = false;
+    feedback.setAttribute("role", "alert");
+    feedback.textContent = "复制失败，已选中 Prompt；请按 ⌘C / Ctrl+C 手动复制。 / Copy failed. The prompt is selected; press ⌘C / Ctrl+C.";
+    button.textContent = "请手动复制 / Copy manually";
   }
+}
+
+function setupImageFailureFallback() {
+  document.addEventListener(
+    "error",
+    (event) => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement) || image.dataset.fallbackReady === "true") return;
+      image.dataset.fallbackReady = "true";
+      image.hidden = true;
+      const container = image.closest(".image-frame, figure, a, button") || image.parentElement;
+      if (!container || container.querySelector(".image-fallback")) return;
+      const fallback = document.createElement("div");
+      fallback.className = "image-fallback";
+      fallback.setAttribute("role", "status");
+      fallback.textContent = image.alt
+        ? `图片暂不可用：${image.alt} / Image unavailable: ${image.alt}`
+        : "图片暂不可用 / Image unavailable";
+      container.appendChild(fallback);
+    },
+    true
+  );
 }
 
 function setupCopyButtons() {
@@ -396,6 +436,7 @@ function setupSelectorWizard() {
 }
 
 setupCopyButtons();
+setupImageFailureFallback();
 setupTimelineReveal();
 setupStyleBrowsers();
 setupStyleField();

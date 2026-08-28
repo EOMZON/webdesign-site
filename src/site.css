@@ -893,6 +893,25 @@ code {
   background: var(--panel-muted);
 }
 
+.image-fallback {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 18px;
+  text-align: center;
+  color: var(--muted);
+  border: 1px dashed var(--line-soft);
+  background: var(--panel-muted);
+}
+
+.copy-feedback {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .empty-note {
   margin: 0;
 }

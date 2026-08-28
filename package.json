@@ -7,6 +7,8 @@
     "extract:intake": "node scripts/extract-feishu-design-intake.mjs",
     "build": "node scripts/build-site.mjs",
     "export:skills": "node scripts/export-design-skills-repo.mjs",
-    "test": "node scripts/smoke-site-readonly.mjs"
+    "test": "node scripts/smoke-site-readonly.mjs",
+    "test:isolated-browser": "python3 scripts/smoke-isolated-browser.py",
+    "verify": "npm test && npm run test:isolated-browser"
   }
 }

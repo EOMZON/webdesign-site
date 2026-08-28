@@ -916,6 +916,18 @@ const styleMetaMap = {
     toneAxis: "quiet",
     orderAxis: "distinctive"
   },
+  "monochrome-decision-surface": {
+    slug: "decision-surface",
+    nameZh: "黑白决策面",
+    cardUses: ["决策看板", "优先级排序面", "岗位比较系统"],
+    lookLike: ["左侧约束固定", "右侧排序与雷达", "黑白克制", "表格与分数清楚"],
+    notFor: ["彩色营销首页", "纯灵感瀑布流", "只有 hero 没有取舍结构的页面"],
+    filterTags: ["minimal-black-white", "product-tool"],
+    siteTypes: ["tool", "other", "blog"],
+    audiences: ["self", "clients", "general"],
+    toneAxis: "quiet",
+    orderAxis: "structured"
+  },
   "evidence-dense-knowledge-surface": {
     slug: "knowledge-system",
     nameZh: "知识系统",
@@ -1036,6 +1048,18 @@ const styleMetaMap = {
     toneAxis: "quiet",
     orderAxis: "structured"
   },
+  "electric-learning-library": {
+    slug: "electric-learning-library",
+    nameZh: "电蓝学习资源库",
+    cardUses: ["学习资源库", "课程导航", "知识门户"],
+    lookLike: ["电蓝识别强", "超大标题先定调", "导言像宣言", "下折直连资源卡片"],
+    notFor: ["纯作品集", "后台工作台", "重情绪摄影品牌页"],
+    filterTags: ["product-tool", "magazine-publishing"],
+    siteTypes: ["blog", "tool", "brand", "other"],
+    audiences: ["general", "self", "clients"],
+    toneAxis: "bold",
+    orderAxis: "structured"
+  },
   "bento-product-launch": {
     slug: "bento-product-launch",
     nameZh: "Bento 产品发布",
@@ -1128,6 +1152,7 @@ const styleOrder = [
   "design-system-foundation",
   "docs-first-open-source",
   "expert-course-marketplace",
+  "electric-learning-library",
   "developer-infrastructure-aura",
   "fintech-trust-platform",
   "bento-product-launch",
@@ -1151,6 +1176,7 @@ const styleOrder = [
   "curated-reference-directory",
   "creative-portfolio-network",
   "networked-visual-board",
+  "monochrome-decision-surface",
   "evidence-dense-knowledge-surface",
   "stage-driven-showcase"
 ];
@@ -1239,6 +1265,7 @@ const manualFamilyFieldMap = {
   "hospitality-scene-editorial": { x: 68, y: 24, shortZh: "酒店场景", shortEn: "Hospitality" },
   "magazine-editorial": { x: 56, y: 42, shortZh: "杂志特稿", shortEn: "Magazine Editorial" },
   "expert-course-marketplace": { x: 34, y: 56, shortZh: "专家课程", shortEn: "Courses" },
+  "electric-learning-library": { x: 38, y: 46, shortZh: "电蓝学习", shortEn: "Electric Library" },
   "stage-driven-showcase": { x: 76, y: 24, shortZh: "舞台展示", shortEn: "Stage Showcase" },
   "playful-postmodern-anti-grid": { x: 84, y: 56, shortZh: "后现代反网格", shortEn: "Anti-Grid" },
   "neon-techno-futurist-interface": { x: 90, y: 18, shortZh: "霓虹未来", shortEn: "Techno-Futurist" }
@@ -4530,6 +4557,7 @@ function buildHomePage() {
     "modern-commerce-minimal",
     "photo-journal-archive",
     "report-storytelling-narrative",
+    "electric-learning-library",
     "design-system-foundation",
     "docs-first-open-source",
     "developer-infrastructure-aura",
@@ -4559,6 +4587,11 @@ function buildHomePage() {
     "modern-commerce-minimal": visualAsset("everlane.png", "Everlane", "Everlane homepage"),
     "photo-journal-archive": visualAsset("aperture.png", "Aperture", "Aperture homepage"),
     "report-storytelling-narrative": visualAsset("pair-guidebook.png", "People + AI Guidebook", "People + AI Guidebook page"),
+    "electric-learning-library": visualAsset(
+      "zara-ai-library-hero.png",
+      "Zara Faces / AI",
+      "Zara Faces AI learning library hero"
+    ),
     "design-system-foundation": visualAsset("atlassian-foundations.png", "Atlassian Foundations", "Atlassian Foundations page"),
     "docs-first-open-source": visualAsset("supabase.png", "Supabase", "Supabase homepage"),
     "developer-infrastructure-aura": visualAsset("vercel.png", "Vercel", "Vercel homepage"),
@@ -4836,6 +4869,25 @@ function build() {
   writePage(["about"], buildAboutPage());
   writePage(["movements"], buildMovementsPage());
   writePage(["selector"], buildSelectorPage());
+  writeFile(
+    path.join(distRoot, "404.html"),
+    layout({
+      title: bilingualText("页面未找到", "Page not found"),
+      description: bilingualText("回到 Webdesign Atlas 的风格浏览或选择器。", "Return to the Webdesign Atlas browser or selector."),
+      pathname: "/404.html",
+      pageClass: "not-found-page",
+      body: `<section class="detail-hero">
+        <p class="eyebrow">404</p>
+        <h1>${escapeHtml(bilingualText("这个页面不存在", "This page does not exist"))}</h1>
+        <p class="detail-summary">${escapeHtml(bilingualText("链接可能已改变；你可以继续浏览风格，或从需求选择器重新开始。", "The link may have changed. Continue browsing styles or restart from the selector."))}</p>
+        <div class="hero-actions">
+          <a class="button" href="/browse/">${escapeHtml(bilingualText("浏览风格", "Browse styles"))}</a>
+          <a class="ghost-button" href="/selector/">${escapeHtml(bilingualText("打开选择器", "Open selector"))}</a>
+          <a class="text-link" href="/">${escapeHtml(bilingualText("返回首页", "Back home"))}</a>
+        </div>
+      </section>`
+    })
+  );
 
   for (const family of styleFamilies) {
     writePage(["browse", family.slug], renderBrowseStyleDetail(family));

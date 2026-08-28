@@ -21,11 +21,12 @@ Webdesign Zondev 是静态的“风格 → 网站方向” atlas。它帮助不�
 
 ## 回归与优先级
 
-`R0 PASS / R1 PASS / R2 PARTIAL / R3 PARTIAL / R4 PASS / R5 MISSING`
+`R0 PASS / R1 PASS / R2 PASS / R3 PASS / R4 PASS / R5 MISSING`
 
 - `npm test` 是不写盘 smoke：校验源 catalog 唯一性、当前 dist 数据一致性、主页面契约、详情/下载存在、JSON 与浏览器脚本语法。
-- 本轮不运行会清空并重建 `dist` 的 build，因为源数据和构建产物存在用户进行中的未提交改动。
+- `npm run verify` 先执行只读 smoke，再把当前 dirty source snapshot（不复制 `dist`）放入临时目录，从零构建并在 390×844 / 1280×800 Chrome 验证搜索 → 详情 → Prompt 复制，以及 Selector → query → 2–3 推荐。
+- 同一门还注入 clipboard 拒绝和坏图，验收原 Prompt 自动选中、可访问失败提示与本地图片替代；刷新 Selector 后 query/推荐恢复，并验证 404 可返回 browse。工作区现有改动不会被覆盖。
 - 生产 `/`、`/browse`、`/selector` 与两个数据端点均返回 HTTP 200。
-- 尚缺当前 dirty snapshot 的独立构建恢复点、浏览器多视口/筛选/selector 回归与真实选型结果。
+- 当前 dirty snapshot 的隔离构建、双视口主链与站内失败恢复已成立；外部参考不可达时不阻断站内决策链。仍缺真实选型结果与独立 Git 恢复点。
 
 当前只做 maintenance。真实任务发生时补“输入场景 → 推荐方向 → 实际采用 → 结果”收据；不扩账号、社区、模板商城或自动抓取平台。连续 8 周无真实选型，或使用者始终直接去参考站/skills，则合并到更高频设计入口。
