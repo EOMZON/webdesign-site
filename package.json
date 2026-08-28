@@ -6,6 +6,10 @@
   "scripts": {
     "extract:intake": "node scripts/extract-feishu-design-intake.mjs",
     "build": "node scripts/build-site.mjs",
-    "export:skills": "node scripts/export-design-skills-repo.mjs"
+    "export:skills": "node scripts/export-design-skills-repo.mjs",
+    "smoke": "node scripts/smoke-project-truth.mjs && node scripts/smoke-site-integrity.mjs",
+    "smoke:browser": "python3 scripts/smoke-selector-browser.py",
+    "smoke:r5": "node scripts/smoke-r5-selection-receipt.mjs",
+    "verify": "npm run build && npm run smoke && npm run smoke:browser && npm run smoke:r5"
   }
 }

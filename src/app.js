@@ -42,15 +42,36 @@ async function copyPrompt(button) {
     : button.closest("[data-copy-container], .detail-card, .prompt-card, .prompt-panel")?.querySelector("code, pre");
   if (!target) return;
 
+  const feedbackId = `copy-feedback-${targetId || "prompt"}`;
+  let feedback = document.getElementById(feedbackId);
+  if (!feedback) {
+    feedback = document.createElement("p");
+    feedback.id = feedbackId;
+    feedback.className = "copy-feedback";
+    feedback.hidden = true;
+    button.insertAdjacentElement("afterend", feedback);
+  }
+
   try {
     await navigator.clipboard.writeText(target.textContent || "");
     const original = button.textContent;
+    feedback.hidden = true;
+    feedback.removeAttribute("role");
+    feedback.textContent = "";
     button.textContent = "已复制 / Copied";
     window.setTimeout(() => {
       button.textContent = original;
     }, 1200);
   } catch {
-    // Clipboard may be unavailable in some contexts.
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(target);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+    feedback.setAttribute("role", "alert");
+    feedback.textContent = "复制失败，已选中 Prompt；请按 ⌘C / Ctrl+C 手动复制。 / Copy failed; the prompt is selected for manual copy.";
+    feedback.hidden = false;
+    button.textContent = "请手动复制 / Copy manually";
   }
 }
 

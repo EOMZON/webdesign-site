@@ -309,6 +309,14 @@ code {
   cursor: default;
 }
 
+.copy-feedback {
+  margin: 0.65rem 0 0;
+  max-width: 44rem;
+  color: #b45309;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
 .card-surface {
   border: 1px solid var(--line);
   background: var(--panel);

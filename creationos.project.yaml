@@ -24,6 +24,6 @@ catalog:
     user: verified
     pool: verified
     dev: verified
-    test: partial
+    test: verified
     launch: verified
-    data: missing
+    data: partial

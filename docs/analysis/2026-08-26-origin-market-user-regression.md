@@ -52,10 +52,10 @@ Git 历史从 `160fa67`（2026-03-30）的 Design Atlas v0.5 开始，随后加�
 | --- | --- | --- |
 | R0 构建 | PASS | 当前 source 与用户修改的 Feishu intake 在隔离副本中可重新生成静态站。 |
 | R1 导航 | PASS | 生产首页、`/browse`、`/selector`、`/about`、`/movements` 与代表详情均为 200。 |
-| R2 选型 | PASS | 真实浏览器从首页进入 selector，默认三问写入 query，生成 3 个推荐并链接到详情。 |
-| R3 内容 | PARTIAL | 首页显示 17 movements / 36 styles，详情内容存在；尚缺 catalog 全量结构与链接 smoke。 |
+| R2 选型 | PASS | 390×844 与 1280×800 真实 Chrome 改选工具产品/普通用户/强烈有力/个性独特，query 同步，生成 2–3 个推荐并进入首个详情，Prompt clipboard readback 一致。 |
+| R3 内容 | PASS | 全量门验证 36 个唯一风格 ID/slug、详情、封面、HTTPS 参考、Prompt、下载 skill，以及 58 个生成页面的全部站内链接与资产；clipboard 成功与拒绝均可恢复，拒绝时自动选中原 Prompt 并显示人工复制告警。 |
 | R4 Intake | PARTIAL | build 前有 Feishu intake 提取脚本和旧数据回退，但本轮未调用外部 Feishu。 |
-| R5 结果 | MISSING | 未找到真实选型被建站采纳、排除理由、返工减少或完成时间记录。 |
+| R5 结果 | PARTIAL | 已建立 owner-only 最小选型收据合同；真实 ledger 不存在、事件为 0，仍未证明选型被采纳或减少返工。 |
 
 生产无阻塞控制台错误。本轮保留用户已修改的 `data/feishu-design-intake.json`，只新增项目真相和验证材料。
 
@@ -63,7 +63,17 @@ Git 历史从 `160fa67`（2026-03-30）的 Design Atlas v0.5 开始，随后加�
 
 裁决为 `maintenance / operating`。生产有效且在设计生态中有入口职责，但内容扩张不应高于 Active Top 3。后续优先顺序：
 
-1. P2：补 catalog 全量链接/图片/Prompt smoke，并把 monitor 显式映射到 `design-site`。
-2. P2：记录 10 次真实选型收据，验证是否减少返工。
-3. P3：决定历史产品分支是否继续独立维护，或以保留域名的方式收敛到 Webdesign。
+1. P2（完成）：catalog 全量链接/图片/Prompt、双视口 selector→详情→复制与 monitor identity 均已固化。
+2. P2（完成）：clipboard 拒绝已有可见人工复制恢复；Google Fonts 不可达时的视觉降级仅在真实故障触发后再评估。
+3. P2：记录 10 次真实选型收据，验证是否减少返工。
+4. P3：决定历史产品分支是否继续独立维护，或以保留域名的方式收敛到 Webdesign。
 4. Stop：不扩模板市场、建站编辑器、账号或社区。
+
+## 7. 生命周期复核与全量证据门（2026-08-26 补充）
+
+- GitHub `EOMZON/webdesign-site` 当前公开、未归档、默认分支 main；无 GitHub Pages。`design.zondev.top` 的首页、Browse、Selector 与 `webdesign.zondev.top` 均返回 200。
+- 生命周期结论为 `supporting / live_public / site / maintain`：Design Site 保留轻量选型入口，Webdesign Site 保留深 atlas；不归档、不合并身份，也不让历史产品分支继续无边界扩张。
+- 新 `smoke-site-integrity.mjs` 从生成的真实 catalog 验证 36 种风格的双语身份、适用/排除、参考、封面、详情、下载 skill 和可复制 Prompt；遍历 58 个 HTML 的语言、viewport、title、站内链接和本地资产。
+- 公开产物还被扫描禁止 `spreadsheetToken`、`sheetId` 与 `messageId`，确保用户更新中的飞书 intake 不随静态构建泄露；本轮没有调用外部飞书，也没有改写该 dirty 文件。
+- R5 recorder 只接受 catalog style ID、采纳/候选/排除、brief/prototype/published、入口、耗时和返工轮数；拒绝项目名称、URL、客户、自由文本、未知值和生产历史回填，owner ledger 原子更新且为 0600。
+- `npm run verify` 的 build、project truth、site integrity、双视口 selector browser 与 R5 smoke 全绿，test 保持 verified。浏览器只观察到声明的 Google Fonts 外部请求；clipboard 拒绝时自动选中完整 Prompt、显示 `role=alert` 与 ⌘C/Ctrl+C 人工复制说明，R3 升为 PASS。测试 ledger 不计真实事件；当前真实收据仍为 0，因此 data 保持 partial。
