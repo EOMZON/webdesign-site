@@ -1,0 +1,26 @@
+{
+  "product": "Meeting Assistant / Live Multilingual Meeting Intelligence",
+  "method": "Built-in ChatGPT image generation tool; no external API",
+  "variantsPerFamily": 3,
+  "familyCount": 15,
+  "attemptCount": 45,
+  "fixedScene": {
+    "meeting": "Product Roadmap Sync",
+    "duration": "00:42:17",
+    "languages": "English ↔ 中文",
+    "participants": "6 + 3",
+    "currentTopic": "Product Roadmap / Option B",
+    "currentStatement": "I think Option B gives us a better balance between user value and development effort.",
+    "chineseUnderstanding": "我认为 Option B 在用户价值和开发成本之间提供了更好的平衡。",
+    "decision": "Move forward with Option B.",
+    "openQuestion": "Are we aligned to run a usability test before launch?",
+    "action": "Schedule usability test in April."
+  },
+  "styleFamilies": [
+    "Focus Mode", "Spatial Canvas", "Temporal Intelligence", "Bilingual Flow", "Decision Constellation",
+    "Transcript Stage", "People & Ownership", "Topic Landscape", "Live Context Lens", "Calm Operational Surface",
+    "Evidence & Decision Trail", "Question Resolution", "Action Ownership", "Ambient Intelligence", "Post-Meeting Recall Bridge"
+  ],
+  "generatedAt": "2026-09-17",
+  "sourceBrief": "/Users/zon/.codex/attachments/d04b4c7c-dd74-4d47-84e4-fd18592784b2/pasted-text.txt"
+}
